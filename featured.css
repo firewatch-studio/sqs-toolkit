@@ -1,0 +1,15 @@
+/*
+  Firewatch Featured
+  Makes the first summary item span the full width of a Quick Grid.
+
+  Usage: add -featured to the end of a Quick Grid section ID.
+    programs-grid-2x1x-featured
+*/
+
+.page-section[id*="-featured"] .summary-item-list .summary-item:first-child {
+  grid-column: 1 / -1;
+}
+
+.page-section[id*="-featured"] .summary-item-list .summary-item:not(:first-child) {
+  grid-column: auto;
+}

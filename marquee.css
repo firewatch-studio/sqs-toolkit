@@ -1,0 +1,51 @@
+/*
+  Firewatch Marquee
+  Turns a summary block into a single row that scrolls on an infinite loop.
+  Requires marquee.js (it duplicates the items so the loop is seamless).
+
+  Usage: add -marquee to the section ID. Set the summary block layout to Grid, not Carousel.
+    home-sponsors-marquee        default speed
+    home-sponsors-marquee-slow   slower
+    home-sponsors-marquee-fast   faster
+
+  Do not combine with -grid- in the same ID.
+*/
+
+.page-section[id*="-marquee"] {
+  --marquee-speed: 40s;
+  --marquee-item-width: 180px;
+  --marquee-spacing: 40px;
+  overflow: hidden;
+}
+
+.page-section[id*="-marquee-slow"] { --marquee-speed: 70s; }
+.page-section[id*="-marquee-fast"] { --marquee-speed: 20s; }
+
+.page-section[id*="-marquee"] .summary-item-list {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  width: max-content !important;
+  animation: fw-marquee var(--marquee-speed) linear infinite;
+}
+
+/* Spacing uses margin, not gap, so the -50% loop point lands exactly */
+.page-section[id*="-marquee"] .summary-item {
+  flex: 0 0 auto;
+  width: var(--marquee-item-width) !important;
+  margin: 0 var(--marquee-spacing) 0 0 !important;
+}
+
+.page-section[id*="-marquee"]:hover .summary-item-list {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-section[id*="-marquee"] .summary-item-list {
+    animation: none;
+  }
+}
+
+@keyframes fw-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
