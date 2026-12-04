@@ -1,0 +1,88 @@
+/*
+  Firewatch Editor Labels
+  In the Squarespace editor only, outlines every toolkit section and labels
+  which tool it uses. Visitors never see these.
+
+  Grid and marquee labels sit top left. The -featured label sits just below.
+*/
+
+body.sqs-edit-mode-active .page-section[id*="-grid-"],
+body.sqs-edit-mode-active .page-section[id*="-marquee"] {
+  position: relative;
+}
+
+body.sqs-edit-mode-active .page-section[id*="-grid-"]::after,
+body.sqs-edit-mode-active .page-section[id*="-marquee"]::after,
+body.sqs-edit-mode-active .page-section[id*="-featured"]::before {
+  position: absolute;
+  left: 5px;
+  z-index: 10;
+  display: block;
+  padding: 8px 14px;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1em;
+  color: white;
+  pointer-events: none;
+}
+
+body.sqs-edit-mode-active .page-section[id*="-grid-"]::after,
+body.sqs-edit-mode-active .page-section[id*="-marquee"]::after {
+  top: 5px;
+}
+
+body.sqs-edit-mode-active .page-section[id*="-featured"]::before {
+  top: 36px;
+  content: "Featured first item via -featured #ID";
+  background: purple;
+}
+
+/* Quick Grid */
+body.sqs-edit-mode-active .page-section[id*="-grid-1x"],
+body.sqs-edit-mode-active .page-section[id*="-grid-2x"],
+body.sqs-edit-mode-active .page-section[id*="-grid-3x"],
+body.sqs-edit-mode-active .page-section[id*="-grid-4x"],
+body.sqs-edit-mode-active .page-section[id*="-grid-5x"],
+body.sqs-edit-mode-active .page-section[id*="-grid-6x"] {
+  outline: 1px dashed green;
+  outline-offset: -1px;
+}
+body.sqs-edit-mode-active .page-section[id*="-grid-1x"]::after,
+body.sqs-edit-mode-active .page-section[id*="-grid-2x"]::after,
+body.sqs-edit-mode-active .page-section[id*="-grid-3x"]::after,
+body.sqs-edit-mode-active .page-section[id*="-grid-4x"]::after,
+body.sqs-edit-mode-active .page-section[id*="-grid-5x"]::after,
+body.sqs-edit-mode-active .page-section[id*="-grid-6x"]::after {
+  content: "Quick Grid via -grid-Nx #ID";
+  background: green;
+}
+
+/* Staggered Grid */
+body.sqs-edit-mode-active .page-section[id*="-grid-staggered"] {
+  outline: 1px dashed blue;
+  outline-offset: -1px;
+}
+body.sqs-edit-mode-active .page-section[id*="-grid-staggered"]::after {
+  content: "Staggered Grid via -grid-staggered #ID";
+  background: blue;
+}
+
+/* Auto Grid */
+body.sqs-edit-mode-active .page-section[id*="-grid-auto"] {
+  outline: 1px dashed darkorange;
+  outline-offset: -1px;
+}
+body.sqs-edit-mode-active .page-section[id*="-grid-auto"]::after {
+  content: "Auto Grid via -grid-auto #ID";
+  background: darkorange;
+}
+
+/* Marquee */
+body.sqs-edit-mode-active .page-section[id*="-marquee"] {
+  outline: 1px dashed teal;
+  outline-offset: -1px;
+}
+body.sqs-edit-mode-active .page-section[id*="-marquee"]::after {
+  content: "Marquee via -marquee #ID";
+  background: teal;
+}

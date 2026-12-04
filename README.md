@@ -5,14 +5,17 @@ Reusable layout tools for Squarespace 7.1, triggered by section IDs.
 ## Install
 
 Add only the tools a site needs to Settings > Developer Tools > Code Injection > Header.
-Replace `1.2.0` with the release you want.
+Replace `1.3.0` with the release you want.
 
 ```html
 <!-- Firewatch Toolkit -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/quick-grid.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/featured.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/marquee.min.css">
-<script src="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/marquee.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/quick-grid.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/featured.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/staggered.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/auto-grid.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/marquee.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/editor-labels.min.css">
+<script src="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/marquee.min.js" defer></script>
 ```
 
 Always use a version tag in the URL, never a branch, so updates never reach a live site until its URL is changed.
@@ -22,15 +25,24 @@ Always use a version tag in the URL, never a branch, so updates never reach a li
 ### Quick Grid
 Even grid for summary blocks.
 
-| Section ID ends with | Desktop | Mobile |
+| Section ID contains | Desktop | Mobile |
 |---|---|---|
 | `-grid-3x` | 3 columns | 2 columns |
 | `-grid-3x1x` | 3 columns | 1 column |
+| `-grid-1x` | 1 column | 1 column |
 
 Works for 1x through 6x.
 
 ### Featured
 First summary item spans the full row. Add after a Quick Grid ID: `programs-grid-2x1x-featured`.
+
+### Staggered Grid
+One item per row, image and text side by side, with even rows flipped so the image alternates sides. Stacks on mobile.
+Section ID contains `-grid-staggered`.
+
+### Auto Grid
+Column count follows the number of items: 1 item is 1 column, 2 is 2, 3 is 3, and 4 or more is 4. Two columns on mobile.
+Section ID contains `-grid-auto`.
 
 ### Marquee
 Single row of summary items scrolling on an infinite loop. Needs both `marquee.css` and `marquee.js`.
@@ -59,8 +71,19 @@ Speed, item width and spacing can be overridden per site with any selector:
 }
 ```
 
+### Editor Labels
+In the Squarespace editor only, outlines each toolkit section and labels which tool it uses. Visitors never see them.
+
+| Tool | Color |
+|---|---|
+| Quick Grid | green |
+| Staggered Grid | blue |
+| Auto Grid | orange |
+| Marquee | teal |
+| Featured | purple (second label) |
+
 ## Releasing an update
 
 1. Commit changes.
-2. On GitHub, Releases > Draft a new release, with a new tag (for example `v1.2.0`).
+2. On GitHub, Releases > Draft a new release, with a new tag (for example `v1.4.0`).
 3. Update a site's URLs to the new version when it's ready to use it.

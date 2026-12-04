@@ -1,0 +1,25 @@
+/*
+  Firewatch Auto Grid
+  Picks the column count from how many items the summary block has:
+  1 item = 1 column, 2 = 2, 3 = 3, 4 or more = 4. Two columns on mobile.
+
+  Usage: add -grid-auto to the section ID.
+    team-grid-auto
+*/
+
+.page-section[id*="-grid-auto"] .summary-item-list {
+  --auto-cols: 1;
+  display: grid !important;
+  grid-template-columns: repeat(var(--auto-cols), 1fr) !important;
+  gap: 20px;
+}
+
+.page-section[id*="-grid-auto"] .summary-item-list:has(.summary-item:nth-child(2)) { --auto-cols: 2; }
+.page-section[id*="-grid-auto"] .summary-item-list:has(.summary-item:nth-child(3)) { --auto-cols: 3; }
+.page-section[id*="-grid-auto"] .summary-item-list:has(.summary-item:nth-child(4)) { --auto-cols: 4; }
+
+@media screen and (max-width: 768px) {
+  .page-section[id*="-grid-auto"] .summary-item-list {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
