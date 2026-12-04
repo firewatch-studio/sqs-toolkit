@@ -15,15 +15,19 @@
   Do not combine with -grid- in the same ID.
 */
 
-.page-section[id*="-marquee"] {
+/* Defaults use :where() so any site-level rule overrides them, no extra specificity needed */
+:where(.page-section[id*="-marquee"]) {
   --marquee-speed: 60;          /* pixels per second */
   --marquee-item-width: 180px;
   --marquee-spacing: 40px;
+}
+
+.page-section[id*="-marquee"] {
   overflow: hidden;
 }
 
-.page-section[id*="-marquee"][id*="-slow"] { --marquee-speed: 35; }
-.page-section[id*="-marquee"][id*="-fast"] { --marquee-speed: 110; }
+:where(.page-section[id*="-marquee"][id*="-slow"]) { --marquee-speed: 35; }
+:where(.page-section[id*="-marquee"][id*="-fast"]) { --marquee-speed: 110; }
 
 .page-section[id*="-marquee"] .summary-item-list {
   display: flex !important;

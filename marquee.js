@@ -3,7 +3,9 @@
   Loops the items of any summary block whose section ID contains -marquee.
 
   - Measures the real width of one set of items and loops by that exact amount,
-    so there is no jump at the loop point.
+    so there is no jump or gap at the loop point.
+  - Re-measures whenever the items change size (images loading, site CSS,
+    Squarespace re-rendering the block, window resizing), keeping its place.
   - Adds as many copies as needed to fill the screen.
   - Eases to a stop when a mouse hovers the items, and eases back on leave.
   - Speed comes from the --marquee-speed CSS variable, in pixels per second.
@@ -40,23 +42,36 @@
     var originals = Array.from(list.children);
     if (!originals.length) return;
 
-    var state = { anim: null, rate: 1, target: 1, raf: null, width: 0 };
+    var state = { anim: null, rate: 1, target: 1, raf: null, setWidth: 0, screen: 0 };
+
+    // Width of one full set, margins and gaps included
+    function measureSet() {
+      var firstClone = list.querySelector('[data-fw-clone]');
+      if (firstClone) return firstClone.offsetLeft - originals[0].offsetLeft;
+      var last = originals[originals.length - 1];
+      var style = getComputedStyle(last);
+      return last.offsetLeft + last.offsetWidth + parseFloat(style.marginRight || 0) - originals[0].offsetLeft;
+    }
 
     function build() {
-      if (state.anim) state.anim.cancel();
+      // Remember where we were so a rebuild doesn't visibly jump
+      var progress = 0;
+      if (state.anim && state.anim.effect) {
+        var duration = state.anim.effect.getTiming().duration;
+        progress = duration ? (state.anim.currentTime % duration) / duration : 0;
+        state.anim.cancel();
+      }
+
       list.querySelectorAll('[data-fw-clone]').forEach(function (el) {
         el.remove();
       });
-
-      // One copy of the set, used to measure its exact width (margins and gaps included)
       originals.forEach(function (item) {
         list.appendChild(cloneItem(item));
       });
-      var firstClone = list.querySelector('[data-fw-clone]');
-      var setWidth = firstClone.offsetLeft - originals[0].offsetLeft;
+
+      var setWidth = measureSet();
       if (setWidth <= 0) return;
 
-      // Enough extra copies that the screen is always covered
       var copies = Math.max(1, Math.ceil(section.clientWidth / setWidth));
       for (var i = 1; i < copies; i++) {
         originals.forEach(function (item) {
@@ -64,11 +79,15 @@
         });
       }
 
-      state.width = section.clientWidth;
+      state.setWidth = setWidth;
+      state.screen = section.clientWidth;
+
+      var ms = (setWidth / speedFor(section)) * 1000;
       state.anim = list.animate(
         [{ transform: 'translateX(0)' }, { transform: 'translateX(' + -setWidth + 'px)' }],
-        { duration: (setWidth / speedFor(section)) * 1000, iterations: Infinity }
+        { duration: ms, iterations: Infinity }
       );
+      state.anim.currentTime = progress * ms;
       state.anim.playbackRate = state.rate;
       if (reduceMotion.matches) state.anim.pause();
     }
@@ -98,12 +117,28 @@
       list.addEventListener('mouseleave', function () { easeTo(1); });
     }
 
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        if (section.clientWidth !== state.width) build();
-      }, 200);
+    // Rebuild only when the set width or screen width actually changed
+    var checkTimer;
+    function check() {
+      clearTimeout(checkTimer);
+      checkTimer = setTimeout(function () {
+        if (Math.abs(measureSet() - state.setWidth) > 1 || section.clientWidth !== state.screen) {
+          build();
+        }
+      }, 150);
+    }
+
+    if ('ResizeObserver' in window) {
+      var observer = new ResizeObserver(check);
+      observer.observe(section);
+      originals.forEach(function (item) {
+        observer.observe(item);
+      });
+    } else {
+      window.addEventListener('resize', check);
+    }
+    list.querySelectorAll('img').forEach(function (img) {
+      if (!img.complete) img.addEventListener('load', check);
     });
 
     build();

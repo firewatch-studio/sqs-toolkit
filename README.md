@@ -5,14 +5,14 @@ Reusable layout tools for Squarespace 7.1, triggered by section IDs.
 ## Install
 
 Add only the tools a site needs to Settings > Developer Tools > Code Injection > Header.
-Replace `1.1.0` with the release you want.
+Replace `1.2.0` with the release you want.
 
 ```html
 <!-- Firewatch Toolkit -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.1.0/quick-grid.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.1.0/featured.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.1.0/marquee.min.css">
-<script src="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.1.0/marquee.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/quick-grid.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/featured.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/marquee.min.css">
+<script src="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.2.0/marquee.min.js" defer></script>
 ```
 
 Always use a version tag in the URL, never a branch, so updates never reach a live site until its URL is changed.
@@ -49,10 +49,10 @@ Default speed is 60px per second, so the pace stays the same no matter how many 
 
 Set the summary block layout to Grid, not Carousel. Do not combine with `-grid-`.
 
-Speed, item width and spacing can be overridden per site:
+Speed, item width and spacing can be overridden per site with any selector:
 
 ```css
-#home-sponsors-marquee {
+.page-section[id*="home-sponsors"] {
   --marquee-speed: 45;
   --marquee-item-width: 140px;
   --marquee-spacing: 60px;
@@ -62,5 +62,5 @@ Speed, item width and spacing can be overridden per site:
 ## Releasing an update
 
 1. Commit changes.
-2. On GitHub, Releases > Draft a new release, with a new tag (for example `v1.1.0`).
+2. On GitHub, Releases > Draft a new release, with a new tag (for example `v1.2.0`).
 3. Update a site's URLs to the new version when it's ready to use it.
