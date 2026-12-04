@@ -11,12 +11,14 @@ Replace `1.3.0` with the release you want.
 <!-- Firewatch Toolkit -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/quick-grid.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/featured.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/staggered.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/auto-grid.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/staggered.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/auto-grid.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/marquee.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/editor-labels.min.css">
 <script src="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.3.0/marquee.min.js" defer></script>
 ```
+
+Staggered Grid and Auto Grid load unminified on purpose: jsDelivr's automatic minifier breaks the `:has()` selectors they depend on. Any future file that uses `:has()` should do the same.
 
 Always use a version tag in the URL, never a branch, so updates never reach a live site until its URL is changed.
 
