@@ -57,6 +57,57 @@
     hide();
   }
 
+  // Autoplay nudge: Squarespace's own play-when-visible trigger doesn't always
+  // fire (for example inside Lazy Summaries blocks), so play muted autoplay
+  // videos ourselves while they're on screen, and pause them when they leave.
+  var visible = new Set();
+  var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var video = entry.target;
+      if (entry.isIntersecting) {
+        visible.add(video);
+        video.dataset.fwUserPaused = '';
+        tryPlay(video);
+      } else {
+        visible.delete(video);
+        if (!video.paused) video.pause();
+      }
+    });
+  }, { threshold: 0.25 }) : null;
+
+  function tryPlay(video) {
+    if (!video.paused || video.dataset.fwUserPaused) return;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function addNudge(video) {
+    if (!observer || video.dataset.fwNudge) return;
+    if (!video.hasAttribute('autoplay') || !video.closest('.plyr')) return;
+    video.dataset.fwNudge = '1';
+    video.muted = true;
+
+    // If a visitor pauses it themselves, leave it paused until it scrolls away and back
+    var player = video.closest('.plyr');
+    var lastClick = 0;
+    player.addEventListener('pointerdown', function () { lastClick = Date.now(); });
+    player.addEventListener('keydown', function () { lastClick = Date.now(); });
+    video.addEventListener('pause', function () {
+      if (Date.now() - lastClick < 1000 && visible.has(video)) video.dataset.fwUserPaused = '1';
+    });
+
+    observer.observe(video);
+  }
+
+  // Keep visible videos going if something else pauses them
+  setInterval(function () {
+    if (document.hidden) return;
+    visible.forEach(function (video) {
+      if (!video.isConnected) { visible.delete(video); return; }
+      tryPlay(video);
+    });
+  }, 1000);
+
   function scan() {
     document.querySelectorAll('video[data-poster], video[poster]').forEach(function (video) {
       var src = posterFor(video);
@@ -64,6 +115,7 @@
       addOverlay(video, src);
       styleLoadingScreen(video, src);
     });
+    document.querySelectorAll('video[autoplay]').forEach(addNudge);
   }
 
   // Squarespace renders video blocks after page load, so watch for them
