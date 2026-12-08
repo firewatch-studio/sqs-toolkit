@@ -14,10 +14,30 @@
   background-position: center;
 }
 
-/* Lighter dim behind the spinner so the thumbnail stays visible */
+/* Small, subtle spinner in the bottom right corner instead of a big one in the middle */
 .fw-has-poster .video-player__loading-indicator {
-  background-color: rgba(0, 0, 0, 0.2);
+  top: auto;
+  left: auto;
+  right: var(--fw-spinner-inset, 12px);
+  bottom: var(--fw-spinner-inset, 12px);
+  transform: none;
+  width: var(--fw-spinner-size, 24px);
+  height: var(--fw-spinner-size, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.35);
+  opacity: 0.85;
 }
+
+.fw-has-poster .loading-indicator__spinner {
+  width: 66%;
+  height: 66%;
+}
+
+/* Optional: add this to a site's Custom CSS to hide the spinner completely
+.fw-has-poster .video-player__loading-indicator { display: none; }
+*/
 
 /* Backup thumbnail layer directly over the video */
 .fw-poster {
