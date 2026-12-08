@@ -8,13 +8,26 @@
 */
 
 (function () {
-  function attachPoster(video) {
+  function posterFor(video) {
+    return video.getAttribute('data-poster') || video.getAttribute('poster');
+  }
+
+  // Put the thumbnail on Squarespace's loading screen, which sits above the video
+  function styleLoadingScreen(video, src) {
+    var player = video.closest('.plyr') || video.closest('.sqs-block');
+    if (!player) return;
+    var screen = player.querySelector('.video-player__loading-screen');
+    if (!screen || screen.classList.contains('fw-has-poster')) return;
+    screen.style.backgroundImage = 'url("' + src + '")';
+    screen.classList.add('fw-has-poster');
+  }
+
+  // Backup thumbnail layer directly over the video
+  function addOverlay(video, src) {
     if (video.dataset.fwPoster) return;
-    var src = video.getAttribute('data-poster') || video.getAttribute('poster');
-    if (!src) return;
     video.dataset.fwPoster = '1';
 
-    // Native poster too, as a second fallback (helps Safari)
+    // Native poster too (helps Safari)
     if (!video.getAttribute('poster')) video.setAttribute('poster', src);
 
     var wrap = video.closest('.plyr__video-wrapper') || video.parentElement;
@@ -32,7 +45,7 @@
       if (video.currentTime > 0 && video.readyState >= 3) img.classList.add('is-hidden');
     }
 
-    // Bring the poster back if playback stalls before getting going
+    // Bring it back if playback stalls before getting going
     function show() {
       if (video.currentTime < 0.2) img.classList.remove('is-hidden');
     }
@@ -45,7 +58,12 @@
   }
 
   function scan() {
-    document.querySelectorAll('video[data-poster], video[poster]').forEach(attachPoster);
+    document.querySelectorAll('video[data-poster], video[poster]').forEach(function (video) {
+      var src = posterFor(video);
+      if (!src) return;
+      addOverlay(video, src);
+      styleLoadingScreen(video, src);
+    });
   }
 
   // Squarespace renders video blocks after page load, so watch for them

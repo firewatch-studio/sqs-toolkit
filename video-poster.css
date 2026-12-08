@@ -7,6 +7,19 @@
   Applies automatically to every video block that has a thumbnail set.
 */
 
+/* Squarespace's own loading screen (solid black by default) shows the thumbnail instead */
+.video-player__loading-screen.fw-has-poster {
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Lighter dim behind the spinner so the thumbnail stays visible */
+.fw-has-poster .video-player__loading-indicator {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Backup thumbnail layer directly over the video */
 .fw-poster {
   position: absolute;
   inset: 0;
