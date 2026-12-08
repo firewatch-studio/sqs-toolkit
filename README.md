@@ -73,6 +73,16 @@ Speed, item width and spacing can be overridden per site with any selector:
 }
 ```
 
+### Video Poster
+Keeps each video block's thumbnail on screen until the video is actually playing, so visitors never see a black box with a spinner. Needs both `video-poster.css` and `video-poster.js`.
+ 
+No section ID needed. Once the files are loaded, it applies to every Squarespace video block that has a thumbnail set.
+ 
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.1.0/video-poster.min.css">
+<script src="https://cdn.jsdelivr.net/gh/firewatch-studio/sqs-toolkit@1.1.0/video-poster.min.js" defer></script>
+```
+ 
 ### Editor Labels
 In the Squarespace editor only, outlines each toolkit section and labels which tool it uses. Visitors never see them.
 
